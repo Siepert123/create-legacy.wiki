@@ -16,6 +16,10 @@ When a network is overstressed, it will halt. To resolve overstress, more genera
 
 ## Network meters
 Create includes two types of network meters by default: the stressometer and the speedometer. These two components are connected to the network and act like axles. When clicked they display a message detailing network stress capacity and consumption, and network speed respectively. These components can be read by OpenComputers and CC: Tweaked computers. More on compatibility later in this wiki.
+For players not using additional computer mods: placing a comparator next to a stressometer will give you a redstone signal according to these rules:
+- 0 if the network has infinite SU capacity
+- 15 if the network is overstressed
+- 0 - 15 reflecting how much of the network stress capacity is being used
 
 ## The Wrench and Directional Blocks
 Many, or rather most of Create's blocks are directional. This means that they will face in a certain direction when placed and this could change if a face implementing functionality is exposed. To change the facing or direction of a block, click on the block while holding a wrench. Clicking on a block's face will rotate the block by 90° about the corresponding axis.
