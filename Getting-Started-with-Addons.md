@@ -9,6 +9,8 @@ Make sure that for the functions `getCreateVersion()` and `getKineticVersion()` 
 
 The function `getLoadPriority()` is for setting the load priority. Make it return 0 if you don't care.
 
+To register your mod as a create addon, call `CreateAPI#registerAddon(ICreateAddon yourAddon)`
+
 ## Creating a new kinetic component
 
 Creating a kinetic component may seem daunting, but it is actually really quite shrimple.
