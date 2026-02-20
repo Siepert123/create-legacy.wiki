@@ -1,25 +1,22 @@
 ## Please make sure you have the latest version of Create Legacy added as dependency.
+### [these instructions are for 26w02a and onwards!]
 
-To start, create a class:
-- implementing ICreateAddon
-- annotated with `@CreateAddon`
-OR
-- extend `AbstractTileEntityKinetic`
-
-Annotated classes must implement `com.melonstudios.createapi.ICreateAddon`
-Classes annotated with `@com.melonstudios.createapi.CreateAddon` need to supply (the addon's) modid and the versions of create and the kinetic system that it was made for. Values can be retrieved from `com.melonstudios.createlegacy.CreateLegacy` Optionally, a loadPriority can be supplied, this will otherwise default to 0.
- 
-Example:
-   `@CreateAddon(modid = "exampleaddon", createVersion = 8, kineticVersion = 3)`
-   `public class MyCreateAddon() {`
-       `// your code here`
-   `}`
+Creating an Addon does no longer require you to create a CreateAddon class.
 
 ## Creating a new kinetic component
 
 Creating a kinetic component may seem daunting, but it is actually really quite shrimple.
-It exists of two parts: the TileEntity implementing `IKineticTileEntity` and the block itself.
-It is recommended that, within your mod, you create your own version of our `AbstractTileEntityKinetic` to make it easier for you to make many of them, or just extend ours, your choice.
+It exists of two parts: the TileEntity extending `TileEntityKinetic` and the block itself.
+It's good practice to have the block extend an already existing subclass of `BlockKineticBase`, but any `IRotate` block will work.
 
 ### The @Overridable functions and how to use them
-The functions in `IKineticTileEntity` have javadoc descriptions, and you can look at `AbstractTileEntityKinetic` to see our implementation.
+In `IRotate` it will ask for a rotation axis and a shaft connection checker; `getRotationAxis(IBlockState state)` and `hasShaftTowards(World world, BlockPos pos, IBlockState state, EnumFacing side)` respectively.
+If you wish to have your kinetic component include cogwheel connectivity, you must implement `ICogwheel`.
+
+- `IRotate#hasShaftTowards()` checks whether the component has a shaft connecting to the `side` argument. Returns true if it does.
+- `IRotate#getRotationAxis()` returns around what axis the component rotates. This should usually be the main shaft of the block; in certain cases however, such as in a gearbox, the axis should be the logical axis of the block.
+- `ICogwheel#isLargeCog()` returns whether the cogwheel is large.
+- `ICogwheel#isSmallCog()` returns whether the cogwheel is small.
+- `ICogwheel#isDedicatedCogwheel()` returns whether the cogwheel is standalone, such as the default cogwheel blocks.
+
+It's important to note that the axis that the cogwheel spins around is dictated by `IRotate#getRotationAxis()`!
